@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Product</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@2.0.0-beta.10/dist/styles/themes/default.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@2.0.0-beta.10/dist/webawesome/webawesome.esm.js"></script>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="app-header">
+    <div class="brand">
+        <span class="brand-badge">WA</span>
+        <div>
+            <div class="brand-title">Customer Service Studio</div>
+            <div class="brand-subtitle">Update product</div>
+        </div>
+    </div>
+    <nav class="nav-links">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/products/search">Search</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="edit-shell">
+        <div class="edit-header">
+            <div>
+                <div class="hero-kicker">
+                    <wa-badge variant="primary">Update</wa-badge>
+                    <span>Manual edits</span>
+                </div>
+                <h1 th:text="${product.title}">Product title</h1>
+                <p class="muted">Update the core product details.</p>
+            </div>
+            <wa-button variant="neutral" onclick="location.href='/'">Back to products</wa-button>
+        </div>
+
+        <div th:if="${updated}" class="success-banner">
+            Product updated successfully.
+        </div>
+
+        <form class="product-form" th:action="@{/products/{id}(id=${product.id})}" method="post" th:object="${product}">
+            <input type="hidden" th:field="*{id}">
+            <div class="form-grid">
+                <label>
+                    Title
+                    <input type="text" th:field="*{title}" required>
+                </label>
+                <label>
+                    Handle
+                    <input type="text" th:field="*{handle}" required>
+                </label>
+                <label>
+                    Vendor
+                    <input type="text" th:field="*{vendor}">
+                </label>
+                <label class="checkbox-field">
+                    <input type="checkbox" th:field="*{featured}">
+                    Feature this product
+                </label>
+            </div>
+            <div class="form-actions">
+                <wa-button variant="primary" type="submit">Save changes</wa-button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

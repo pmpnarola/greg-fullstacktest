@@ -1,0 +1,17 @@
+### Load products table
+GET http://localhost:8080/products/table
+
+### Create product (HTMX)
+POST http://localhost:8080/products
+Content-Type: application/x-www-form-urlencoded
+
+title=Cloud%20Run%20Hoodie&handle=cloud-run-hoodie&vendor=Famme&variantTitle=Default&sku=SKU-001&price=499.00
+
+### Search products
+GET http://localhost:8080/products/search/table?q=hoodie
+
+### Toggle featured
+POST http://localhost:8080/products/1/feature
+
+### Delete product
+DELETE http://localhost:8080/products/1

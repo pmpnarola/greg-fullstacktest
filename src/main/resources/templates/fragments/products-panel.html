@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="panel">
+    <div class="panel-header">
+        <div>
+            <h2>Loaded products</h2>
+            <p>Review, update, or delete entries without leaving the page.</p>
+        </div>
+        <div class="panel-actions">
+            <wa-button variant="neutral" size="small"
+                       hx-get="/products/table"
+                       hx-target="#products-panel"
+                       hx-swap="innerHTML">
+                Refresh
+            </wa-button>
+            <a class="ghost-link" href="#add-product">Add product</a>
+            <a class="ghost-link" href="/products/search">Search products</a>
+        </div>
+    </div>
+
+    <div th:replace="fragments/product-table :: table"></div>
+</section>
+</body>
+</html>

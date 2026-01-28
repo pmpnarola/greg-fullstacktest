@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div id="product-table" class="table-shell" th:fragment="table">
+    <div class="table-header">
+        <div class="table-meta">
+            <wa-badge variant="neutral" class="count-pill"
+                      th:text="|${#lists.size(products)} products|">0 products</wa-badge>
+            <span class="muted">Live view from Postgres</span>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Vendor</th>
+                <th>Handle</th>
+                <th>Variants</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${products}">
+                <td>
+                    <div class="title-cell">
+                        <span th:text="${product.title}">Title</span>
+                        <wa-badge variant="primary" class="badge" th:if="${product.featured}">Featured</wa-badge>
+                    </div>
+                </td>
+                <td th:text="${product.vendor != null ? product.vendor : '—'}">Vendor</td>
+                <td th:text="${product.handle}">Handle</td>
+                <td th:text="${product.variantCount}">0</td>
+                <td>
+                    <wa-badge variant="neutral"
+                              th:classappend="${product.featured} ? 'badge-strong' : 'badge-soft'"
+                              th:text="${product.featured ? 'Spotlight' : 'Standard'}">Standard</wa-badge>
+                </td>
+                <td class="actions-col">
+                    <a class="table-link" th:href="@{/products/{id}/edit(id=${product.id})}">Update</a>
+                    <wa-button size="small" variant="neutral"
+                               th:attr="hx-post=@{/products/{id}/feature(id=${product.id})}"
+                               hx-target="#product-table"
+                               hx-swap="outerHTML">
+                        Toggle featured
+                    </wa-button>
+                    <wa-button size="small" variant="danger"
+                               th:attr="data-delete-id=${product.id}"
+                               onclick="window.appOpenDeleteDialog(this)">
+                        Delete
+                    </wa-button>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(products)}">
+                <td colspan="6">
+                    <div class="empty-row">No products yet. Load or add one above.</div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <dialog id="delete-dialog" class="confirm-dialog">
+        <div class="dialog-body">
+            <h4>Delete this product?</h4>
+            <p>This removes the product and its variants from Postgres.</p>
+            <div class="dialog-actions">
+                <wa-button variant="neutral" onclick="window.appCloseDeleteDialog()">Cancel</wa-button>
+                <wa-button id="confirm-delete" variant="danger">Delete</wa-button>
+            </div>
+        </div>
+    </dialog>
+</div>
+</body>
+</html>

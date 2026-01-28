@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Inbox</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@2.0.0-beta.10/dist/styles/themes/default.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@2.0.0-beta.10/dist/webawesome/webawesome.esm.js"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="app-header">
+    <div class="brand">
+        <span class="brand-badge">WA</span>
+        <div>
+            <div class="brand-title">Customer Service Studio</div>
+            <div class="brand-subtitle">Product intake + automation</div>
+        </div>
+    </div>
+    <nav class="nav-links">
+        <a class="nav-link" href="/products/search">Search</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <div class="hero-kicker">
+                    <wa-badge variant="primary">Live</wa-badge>
+                    <span>Famme sync + Postgres pipeline</span>
+                </div>
+                <h1>Products, ready for action.</h1>
+                <p>Load the latest product data, add manual entries, or jump into detail edits.</p>
+                <div class="hero-actions">
+                    <wa-button variant="primary" size="large"
+                               hx-get="/products/table"
+                               hx-target="#products-panel"
+                               hx-swap="innerHTML">
+                        Load products
+                    </wa-button>
+                    <wa-button variant="neutral" size="large" onclick="location.href='#add-product'">
+                        Add product
+                    </wa-button>
+                    <a class="ghost-link" href="/products/search">Go to search</a>
+                </div>
+            </div>
+            <div class="hero-aside">
+                <div class="hero-card">
+                    <div class="hero-card-title">Sync pipeline</div>
+                    <ul class="hero-card-list">
+                        <li>Scheduled fetch at startup</li>
+                        <li>Cap: 50 products saved</li>
+                        <li>Variants normalized</li>
+                    </ul>
+                </div>
+                <div class="hero-card hero-card-accent">
+                    <div class="hero-card-title">Ops checklist</div>
+                    <ul class="hero-card-list">
+                        <li>Flyway migrations ready</li>
+                        <li>HTMX partial updates</li>
+                        <li>Web Awesome UI</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="add-product" class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Add a product</h2>
+                <p>Manual entries stay editable and update the table instantly.</p>
+            </div>
+        </div>
+        <form class="product-form"
+              hx-post="/products"
+              hx-target="#products-panel"
+              hx-swap="innerHTML"
+              hx-on::after-request="this.reset()"
+              th:object="${form}">
+            <div class="form-grid">
+                <label>
+                    Title
+                    <input type="text" th:field="*{title}" placeholder="Cloud Run Hoodie" required>
+                </label>
+                <label>
+                    Handle
+                    <input type="text" th:field="*{handle}" placeholder="cloud-run-hoodie" required>
+                </label>
+                <label>
+                    Vendor
+                    <input type="text" th:field="*{vendor}" placeholder="Famme">
+                </label>
+                <label>
+                    Variant title
+                    <input type="text" th:field="*{variantTitle}" placeholder="Default">
+                </label>
+                <label>
+                    SKU
+                    <input type="text" th:field="*{sku}" placeholder="SKU-001">
+                </label>
+                <label>
+                    Price
+                    <input type="text" th:field="*{price}" placeholder="499.00">
+                </label>
+            </div>
+            <div class="form-actions">
+                <wa-button variant="primary" type="submit">Add product</wa-button>
+            </div>
+        </form>
+    </section>
+
+    <section id="products-panel" class="panel">
+        <div class="empty-state">
+            <div class="empty-title">No products loaded yet.</div>
+            <div class="empty-body">Click "Load products" to pull from Postgres.</div>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
